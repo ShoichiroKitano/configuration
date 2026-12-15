@@ -9,3 +9,10 @@ PowerShellで実行する。`~/_vimrc`(win_vimrcをsourceする)と`~/vimfiles`�
 ```
 powershell -ExecutionPolicy Bypass -File set_up_script\set_up_vim.ps1
 ```
+
+# PowerShell setup for Windows
+PowerShell 7(pwsh)のプロファイル(`$PROFILE`)を、win_powershell_profile.ps1へのシンボリックリンクにする。
+開発者モードを有効にしたうえで、pwshで実行する(Windows PowerShell 5.1では管理者権限がないとシンボリックリンクを作れない)。
+```
+pwsh -ExecutionPolicy Bypass -File set_up_script\set_up_powershell.ps1
+```
