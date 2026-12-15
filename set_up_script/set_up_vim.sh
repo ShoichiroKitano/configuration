@@ -12,4 +12,3 @@ cd $(dirname $0)
 ./vim/install_vim_vue.sh
 ./vim/install_vim_svelte.sh
 ./vim/install_typescript_vim.sh
-./vim/install_tag_explorer.sh

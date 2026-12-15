@@ -157,7 +157,3 @@ function! s:vimrc_local(loc)
     source `=i`
   endfor
 endfunction
-
-"ctagsでデフォルトでジャンプできる候補を表示
-" nnoremap <C-]> g<C-]>
-nnoremap <silent> <C-]> :TagExplorerExact<CR>
