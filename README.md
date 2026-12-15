@@ -5,7 +5,8 @@
 /mnt/c/Users/{USERNAME}/Documents/ac494f0350555158352e3120ff141d26/12345678901234-.json
 
 # Vim setup for Windows
-PowerShellで実行する。`~/_vimrc`(win_vimrcをsourceする)と`~/vimfiles`以下にプラグインを配置する。
+PowerShellで実行する。`~/_vimrc`(win_vimrcへのシンボリックリンク)と`~/vimfiles`以下にプラグインを配置する。
+シンボリックリンクの作成に開発者モード(設定 → システム → 開発者向け)が必要。
 ```
 powershell -ExecutionPolicy Bypass -File set_up_script\set_up_vim.ps1
 ```
