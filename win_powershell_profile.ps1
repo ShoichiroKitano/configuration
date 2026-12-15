@@ -45,6 +45,8 @@ function prompt {
     $name = $loc.Path
     $branch = $null
   }
+  # Terminal tab / window title: current directory name
+  $Host.UI.RawUI.WindowTitle = $name
   $text = "$esc[36m$name$esc[0m"
   if ($branch) { $text += " $esc[33m($branch)$esc[0m" }
   $global:LASTEXITCODE = $savedExit
