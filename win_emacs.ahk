@@ -15,6 +15,7 @@ GroupAdd "emacs", "ahk_exe firefox.exe"   ; Firefox
 ^f::Send "{Right}"           ; 右へ
 ^h::Send "{Backspace}"       ; 1文字削除
 ^k::Send "+{End}{Delete}"    ; カーソルから行末まで削除
+^w::Send "^{Backspace}"      ; カーソルの前の単語を削除（元の「タブを閉じる」は Ctrl+F4 で）
 #HotIf
 
 ; ===== Mac風（Winキー = Command）=====
