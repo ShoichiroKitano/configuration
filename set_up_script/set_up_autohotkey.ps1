@@ -1,6 +1,8 @@
 # AutoHotkey (v2) key binding setup for Windows.
 # - Documents\AutoHotkey\emacs.ahk: symbolic link to win_emacs.ahk in this repository
 # - Startup\emacs-keybind.lnk: starts the script when you sign in
+# - Start Menu\Programs\emacs-keybind.lnk: lets you find it in Start search and pin it
+#   to the taskbar (Windows 11 does not list Startup folder items there)
 # Then (re)starts the script so the keys work right away.
 # Requires Developer Mode (or an elevated shell) to create symlinks.
 # Run: powershell -ExecutionPolicy Bypass -File set_up_script\set_up_autohotkey.ps1
@@ -30,15 +32,24 @@ if ($LASTEXITCODE -ne 0) {
 }
 Write-Host "created $linkPath -> $repoScript"
 
-# Startup shortcut
-$shortcutPath = Join-Path ([Environment]::GetFolderPath('Startup')) 'emacs-keybind.lnk'
-$shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcutPath)
-$shortcut.TargetPath = $ahkExe
-$shortcut.Arguments = "`"$linkPath`""
-$shortcut.WorkingDirectory = $ahkDir
-$shortcut.Save()
-Write-Host "created $shortcutPath -> $ahkExe `"$linkPath`""
+# Shortcuts: Startup (auto start) and Start Menu (search / taskbar pin)
+$shell = New-Object -ComObject WScript.Shell
+foreach ($folder in 'Startup', 'Programs') {
+  $shortcutPath = Join-Path ([Environment]::GetFolderPath($folder)) 'emacs-keybind.lnk'
+  $shortcut = $shell.CreateShortcut($shortcutPath)
+  $shortcut.TargetPath = $ahkExe
+  $shortcut.Arguments = "`"$linkPath`""
+  $shortcut.WorkingDirectory = $ahkDir
+  $shortcut.Save()
+  Write-Host "created $shortcutPath -> $ahkExe `"$linkPath`""
+}
 
-# Start now (#SingleInstance Force replaces a running instance)
-Start-Process -FilePath $ahkExe -ArgumentList "`"$linkPath`"" -WorkingDirectory $ahkDir
+# Start now (#SingleInstance Force replaces a running instance).
+# Let WMI create the process so AutoHotkey is not a child of this shell and keeps
+# running after the shell (or the app that ran it, which may kill its process tree) exits.
+$result = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
+  CommandLine      = "`"$ahkExe`" `"$linkPath`""
+  CurrentDirectory = $ahkDir
+}
+if ($result.ReturnValue -ne 0) { throw "failed to start AutoHotkey (Win32_Process.Create returned $($result.ReturnValue))" }
 Write-Host "started $linkPath"
